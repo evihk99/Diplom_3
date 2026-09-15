@@ -7,6 +7,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 
 public class DriverFactory extends ExternalResource {
 
@@ -21,13 +23,22 @@ public class DriverFactory extends ExternalResource {
         if ("yandex".equals(browser)) {
             startYandex();
         } else {
-            startChrome();
+            startYandex();
         }
     }
 
     public void startYandex() {
         System.setProperty("webdriver.chrome.driver", "src/test/resources/yandexdriver.exe");
         ChromeOptions options = new ChromeOptions();
+
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("autofill.profile_enabled", false);
+        prefs.put("autofill.credit_card_enabled", false);
+        options.setExperimentalOption("prefs", prefs);
+        options.addArguments("--disable-features=AutofillServerCommunication,PasswordLeakDetection");
+
         options.setBinary("C:\\Program Files\\Yandex\\YandexBrowser\\Application\\browser.exe");
         options.addArguments("--start-maximized");
         // options.addArguments("--remote-allow-origins=*"); // может потребоваться для некоторых версий
@@ -47,8 +58,8 @@ public class DriverFactory extends ExternalResource {
         initDriver();
     }
 
-    @Override
-    protected void after() {
-        driver.quit();
-    }
+    //@Override
+    //protected void after() {
+        //driver.quit();
+    //}
 }
