@@ -1,80 +1,63 @@
 package pages;
 
+import helpers.ElementActions;
 import io.qameta.allure.Step;
-import org.openqa.selenium.*;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
 public class LoginPage {
 
-    private final By loginButton = By.xpath("//button[normalize-space()='Войти']");
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
+    private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(10);
 
+    private final By loginButton = By.xpath("//button[normalize-space()='Войти']");
     private final By emailInput = By.xpath("//label[normalize-space()='Email']/following::input[1]");
     private final By passwordInput = By.xpath("//label[normalize-space()='Пароль']/following::input[1]");
 
-    // Драйвер
-    private WebDriver driver;
+    private final WebDriver driver;
+    private final ElementActions actions;
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
+        this.actions = new ElementActions(driver);
     }
 
     @Step("Открываем страницу входа")
-    public void openLoginPage() {
-        driver.get("https://stellarburgers.education-services.ru/login");
-    }
-
-    @Step("Нажимаем Войти")
-    public void loginButtonClick() {
-        driver.findElement(loginButton).click();
-    }
-
-    private void safeSendKeys(By locator, String text) {
-        for (int i = 0; i < 3; i++) {
-            try {
-                WebElement field = new WebDriverWait(driver, Duration.ofSeconds(10))
-                        .until(ExpectedConditions.elementToBeClickable(locator));
-                field.clear();
-                field.sendKeys(text);
-                if (text.equals(field.getAttribute("value"))) {
-                    return;
-                }
-            } catch (StaleElementReferenceException ignored) {
-            }
-        }
-        throw new AssertionError("Не удалось ввести текст в поле: " + locator);
-    }
-
-    @Step("Заполняем email")
-    public void sendKeysEmailInput(String email) {
-        safeSendKeys(emailInput, email);
-    }
-
-    @Step("Заполняем password")
-    public void sendKeysPasswordInput(String password) {
-        driver.findElement(passwordInput).click();
-        driver.findElement(passwordInput).sendKeys(password);
+    public LoginPage openLoginPage() {
+        driver.get(BASE_URL + "/login");
+        return this;
     }
 
     @Step("Заполняем поля страницы входа")
-    public void setPersonalData(String name, String email, String password) {
-        sendKeysEmailInput(email);
-        sendKeysPasswordInput(password);
+    public LoginPage setPersonalData(String email, String password) {
+        actions.sendKeys(emailInput, email);
+        actions.sendKeys(passwordInput, password, false);
+        return this;
+    }
+
+    @Step("Нажимаем Войти")
+    public LoginPage loginButtonClick() {
+        actions.click(loginButton);
+        return this;
+    }
+
+    @Step("Проверяем, что открылась страница входа")
+    public boolean isLoginPageOpened() {
+        actions.waitForUrlContains("/login");
+        return driver.getCurrentUrl().contains("/login");
     }
 
     @Step("Получаем токен после логина")
     public String getAccessTokenFromLocalStorage() {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        return new WebDriverWait(driver, DEFAULT_TIMEOUT)
                 .until(webDriver -> {
                     String token = (String) ((JavascriptExecutor) webDriver)
                             .executeScript("return window.localStorage.getItem('accessToken');");
-                    return token != null && !token.isEmpty();
+                    return token != null && !token.isEmpty() ? token : null;
                 });
-
-        return (String) ((JavascriptExecutor) driver)
-                .executeScript("return window.localStorage.getItem('accessToken');");
     }
 }

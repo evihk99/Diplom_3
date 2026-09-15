@@ -58,8 +58,8 @@ public class DriverFactory extends ExternalResource {
         initDriver();
     }
 
-    //@Override
-    //protected void after() {
-        //driver.quit();
-    //}
+    @Override
+    protected void after() {
+        driver.quit();
+    }
 }
