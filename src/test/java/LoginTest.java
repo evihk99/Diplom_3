@@ -37,26 +37,26 @@ public class LoginTest {
     @Parameterized.Parameters(name = "{0}")
     public static Collection<Object[]> data() {
         return Arrays.asList(new Object[][] {
-                {"Переход со страницы регистрации", (Consumer<LoginTest>) t -> {
-                    RegistrationPage page = new RegistrationPage(t.driver);
-                    page.openRegisterPage();
-                    page.goToLoginButtonClick();
-                }},
-                {"Переход с главной через кнопку Войти", (Consumer<LoginTest>) t -> {
-                    MainPage page = new MainPage(t.driver);
-                    page.openMainPage();
-                    page.loginButtonClick();
-                }},
-                {"Переход с главной через Личный кабинет", (Consumer<LoginTest>) t -> {
-                    MainPage page = new MainPage(t.driver);
-                    page.openMainPage();
-                    page.personalAccountButtonClick();
-                }},
-                {"Переход со страницы восстановления пароля", (Consumer<LoginTest>) t -> {
-                    ResetPasswordPage page = new ResetPasswordPage(t.driver);
-                    page.openResetPasswordPage();
-                    page.loginButtonClick();
-                }}
+                {"Переход со страницы регистрации", (Consumer<LoginTest>) t ->
+                        new RegistrationPage(t.driver)
+                                .openRegisterPage()
+                                .goToLoginButtonClick()
+                },
+                {"Переход с главной через кнопку Войти", (Consumer<LoginTest>) t ->
+                        new MainPage(t.driver)
+                                .openMainPage()
+                                .loginButtonClick()
+                },
+                {"Переход с главной через Личный кабинет", (Consumer<LoginTest>) t ->
+                        new MainPage(t.driver)
+                                .openMainPage()
+                                .personalAccountButtonClick()
+                },
+                {"Переход со страницы восстановления пароля", (Consumer<LoginTest>) t ->
+                        new ResetPasswordPage(t.driver)
+                                .openResetPasswordPage()
+                                .loginButtonClick()
+                }
         });
     }
 

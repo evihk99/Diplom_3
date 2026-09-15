@@ -23,7 +23,7 @@ public class DriverFactory extends ExternalResource {
         if ("yandex".equals(browser)) {
             startYandex();
         } else {
-            startYandex();
+            startChrome();
         }
     }
 
@@ -41,7 +41,6 @@ public class DriverFactory extends ExternalResource {
 
         options.setBinary("C:\\Program Files\\Yandex\\YandexBrowser\\Application\\browser.exe");
         options.addArguments("--start-maximized");
-        // options.addArguments("--remote-allow-origins=*"); // может потребоваться для некоторых версий
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
     }

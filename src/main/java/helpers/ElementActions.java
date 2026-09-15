@@ -1,11 +1,11 @@
 package helpers;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.StaleElementReferenceException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import org.openqa.selenium.ElementClickInterceptedException;
 
 import java.time.Duration;
 
@@ -61,10 +61,20 @@ public class ElementActions {
     public void click(By locator) {
         for (int attempt = 0; attempt < DEFAULT_ATTEMPTS; attempt++) {
             try {
-                new WebDriverWait(driver, DEFAULT_TIMEOUT)
-                        .until(ExpectedConditions.elementToBeClickable(locator))
-                        .click();
+                WebElement element = new WebDriverWait(driver, DEFAULT_TIMEOUT)
+                        .until(ExpectedConditions.elementToBeClickable(locator));
+                element.click();
                 return;
+            } catch (ElementClickInterceptedException e) {
+                try {
+                    WebElement element = driver.findElement(locator);
+                    new Actions(driver)
+                            .moveToElement(element)
+                            .click()
+                            .perform();
+                    return;
+                } catch (StaleElementReferenceException ignored) {
+                }
             } catch (StaleElementReferenceException ignored) {
             }
         }

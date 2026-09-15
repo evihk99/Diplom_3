@@ -1,35 +1,40 @@
 package pages;
 
+import helpers.ElementActions;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class MainPage {
 
-    //Локаторы
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
+
     private final By loginButton = By.xpath("//button[normalize-space()='Войти в аккаунт']");
     private final By personalAccountButton = By.xpath("//a[@href='/account']");
 
-    // Драйвер
-    private WebDriver driver;
+    private final WebDriver driver;
+    private final ElementActions actions;
 
     public MainPage(WebDriver driver) {
         this.driver = driver;
+        this.actions = new ElementActions(driver);
     }
 
     @Step("Открываем главную страницу")
-    public void openMainPage() {
-        driver.get("https://stellarburgers.education-services.ru");
+    public MainPage openMainPage() {
+        driver.get(BASE_URL);
+        return this;
     }
 
     @Step("Нажимаем Личный кабинет")
-    public void personalAccountButtonClick() {
-        driver.findElement(personalAccountButton).click();
+    public MainPage personalAccountButtonClick() {
+        actions.click(personalAccountButton);
+        return this;
     }
 
     @Step("Нажимаем Войти в аккаунт")
-    public void loginButtonClick() {
-        driver.findElement(loginButton).click();
+    public MainPage loginButtonClick() {
+        actions.click(loginButton);
+        return this;
     }
-
 }
