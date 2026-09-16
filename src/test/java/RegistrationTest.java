@@ -1,6 +1,10 @@
+import clients.UserApiClient;
 import driver.DriverFactory;
 import helpers.TestDataGenerator;
+import helpers.UserAssertions;
 import io.qameta.allure.Step;
+import models.User;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -8,15 +12,9 @@ import org.openqa.selenium.WebDriver;
 import pages.LoginPage;
 import pages.RegistrationPage;
 
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class RegistrationTest {
-
-    private static final String VALID_PASSWORD = "123456";
-    private static final String INVALID_PASSWORD = "12345";
-    private static final String USER_NAME = "Клеопатра";
-    private static final String EMAIL_PREFIX = "cleopatra";
 
     @Rule
     public DriverFactory driverFactory = new DriverFactory();
@@ -25,6 +23,10 @@ public class RegistrationTest {
     private RegistrationPage registrationPage;
     private LoginPage loginPage;
 
+    private final UserApiClient userApiClient = new UserApiClient();
+
+    private User registeredUser;
+
     @Before
     public void setUp() {
         driver = driverFactory.getDriver();
@@ -32,39 +34,45 @@ public class RegistrationTest {
         loginPage = new LoginPage(driver);
     }
 
+    @After
+    public void tearDown() {
+        if (registeredUser != null) {
+            userApiClient.delete();
+        }
+    }
+
     @Test
     public void registerFormTestWithCorrectPassword() {
-        String email = TestDataGenerator.uniqueEmail(EMAIL_PREFIX);
+        registeredUser = TestDataGenerator.uniqueUser();
 
         registrationPage
                 .openRegisterPage()
-                .setPersonalData(USER_NAME, email, VALID_PASSWORD)
+                .setPersonalData(
+                        registeredUser.getName(),
+                        registeredUser.getEmail(),
+                        registeredUser.getPassword()
+                )
                 .registerButtonClick();
 
         loginPage
-                .setPersonalData(email, VALID_PASSWORD)
+                .setPersonalData(registeredUser.getEmail(), registeredUser.getPassword())
                 .loginButtonClick();
 
-        assertAccessTokenNotNull();
+        String accessToken = UserAssertions.assertAccessTokenNotNull(loginPage);
+        userApiClient.withToken(accessToken);
     }
 
     @Test
     public void registerFormTestWithInvalidPassword() {
-        String email = TestDataGenerator.uniqueEmail(EMAIL_PREFIX);
+        User user = TestDataGenerator.uniqueUser();
 
         registrationPage
                 .openRegisterPage()
-                .setPersonalData(USER_NAME, email, INVALID_PASSWORD)
+                .setPersonalData(user.getName(), user.getEmail(), "12345")
                 .registerButtonClick()
                 .waitForErrorMessage();
 
         assertPasswordErrorDisplayed();
-    }
-
-    @Step("Проверяем, что accessToken появился в localStorage")
-    private void assertAccessTokenNotNull() {
-        String accessToken = loginPage.getAccessTokenFromLocalStorage();
-        assertNotNull("accessToken не должен быть null после успешного входа", accessToken);
     }
 
     @Step("Проверяем, что отображается сообщение об ошибке пароля")

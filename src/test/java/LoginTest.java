@@ -1,5 +1,6 @@
 import driver.DriverFactory;
-import io.qameta.allure.Step;
+import helpers.UserAssertions;
+import models.User;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -10,18 +11,20 @@ import pages.LoginPage;
 import pages.MainPage;
 import pages.RegistrationPage;
 import pages.ResetPasswordPage;
+import rules.UserCleanupRule;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.function.Consumer;
-
-import static org.junit.Assert.assertTrue;
 
 @RunWith(Parameterized.class)
 public class LoginTest {
 
     @Rule
     public DriverFactory driverFactory = new DriverFactory();
+
+    @Rule
+    public UserCleanupRule userCleanupRule = new UserCleanupRule();
 
     private WebDriver driver;
     private LoginPage loginPage;
@@ -69,11 +72,14 @@ public class LoginTest {
     @Test
     public void shouldOpenLoginPage() {
         scenario.accept(this);
-        assertLoginPageOpened();
-    }
+        userCleanupRule.createViaApi();
+        User user = userCleanupRule.getUser();
 
-    @Step("Проверяем, что открылась страница входа")
-    private void assertLoginPageOpened() {
-        assertTrue("Не открылась страница входа: " + scenarioName, loginPage.isLoginPageOpened());
+        loginPage
+                .openLoginPage()
+                .setPersonalData(user.getEmail(), user.getPassword())
+                .loginButtonClick();
+
+        UserAssertions.assertAccessTokenNotNull(loginPage);
     }
 }
