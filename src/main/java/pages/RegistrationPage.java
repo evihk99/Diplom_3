@@ -1,13 +1,12 @@
 package pages;
 
+import config.Config;
 import helpers.ElementActions;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class RegistrationPage {
-
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
 
     private final By nameInput = By.xpath("//form/fieldset[1]//input");
     private final By emailInput = By.xpath("//form/fieldset[2]//input");
@@ -27,7 +26,7 @@ public class RegistrationPage {
 
     @Step("Открываем страницу регистрации")
     public RegistrationPage openRegisterPage() {
-        driver.get(BASE_URL + "/register");
+        driver.get(Config.BASE_URL + Config.REGISTER_PATH);
         return this;
     }
 

@@ -1,5 +1,6 @@
 package clients;
 
+import config.Config;
 import io.qameta.allure.Step;
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.response.Response;
@@ -8,10 +9,6 @@ import models.User;
 import static io.restassured.RestAssured.given;
 
 public class UserApiClient {
-
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
-    private static final String REGISTER_PATH = "/api/auth/register";
-    private static final String USER_PATH = "/api/auth/user";
 
     private String accessToken;
 
@@ -25,10 +22,10 @@ public class UserApiClient {
     public UserApiClient create(User user) {
         Response response = given()
                 .filter(new AllureRestAssured())
-                .baseUri(BASE_URL)
+                .baseUri(Config.BASE_URL)
                 .contentType("application/json")
                 .body(user)
-                .post(REGISTER_PATH);
+                .post(Config.API_REGISTER_PATH);
 
         response.then().statusCode(200);
 
@@ -44,9 +41,9 @@ public class UserApiClient {
 
         given()
                 .filter(new AllureRestAssured())
-                .baseUri(BASE_URL)
+                .baseUri(Config.BASE_URL)
                 .header("Authorization", accessToken)
-                .delete(USER_PATH)
+                .delete(Config.API_USER_PATH)
                 .then()
                 .statusCode(202);
     }

@@ -1,5 +1,6 @@
 package pages;
 
+import config.Config;
 import helpers.ElementActions;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -7,7 +8,6 @@ import org.openqa.selenium.WebDriver;
 
 public class ResetPasswordPage {
 
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
     private final By goToLoginLink = By.xpath("//a[@href='/login']");
 
     private final WebDriver driver;
@@ -20,7 +20,7 @@ public class ResetPasswordPage {
 
     @Step("Открываем страницу восстановления пароля")
     public ResetPasswordPage openResetPasswordPage() {
-        driver.get(BASE_URL + "/forgot-password");
+        driver.get(Config.BASE_URL + Config.FORGOT_PASSWORD_PATH);
         return this;
     }
 

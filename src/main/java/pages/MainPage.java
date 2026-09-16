@@ -1,13 +1,12 @@
 package pages;
 
+import config.Config;
 import helpers.ElementActions;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class MainPage {
-
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
 
     private final By loginButton = By.xpath("//button[normalize-space()='Войти в аккаунт']");
     private final By personalAccountButton = By.xpath("//a[@href='/account']");
@@ -22,7 +21,7 @@ public class MainPage {
 
     @Step("Открываем главную страницу")
     public MainPage openMainPage() {
-        driver.get(BASE_URL);
+        driver.get(Config.BASE_URL);
         return this;
     }
 

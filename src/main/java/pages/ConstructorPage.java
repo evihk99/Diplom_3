@@ -1,5 +1,6 @@
 package pages;
 
+import config.Config;
 import helpers.ElementActions;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -7,8 +8,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 public class ConstructorPage {
-
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
 
     // Вкладки разделов конструктора
     private final By bunsTab = By.xpath("//div[contains(@class,'tab_tab__')][.//span[normalize-space()='Булки']]");
@@ -25,7 +24,7 @@ public class ConstructorPage {
 
     @Step("Открываем главную страницу (конструктор)")
     public ConstructorPage openConstructorPage() {
-        driver.get(BASE_URL);
+        driver.get(Config.BASE_URL);
         return this;
     }
 

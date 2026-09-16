@@ -1,5 +1,6 @@
 package pages;
 
+import config.Config;
 import helpers.ElementActions;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -11,7 +12,6 @@ import java.time.Duration;
 
 public class LoginPage {
 
-    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
     private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(10);
 
     private final By loginButton = By.xpath("//button[normalize-space()='Войти']");
@@ -28,7 +28,7 @@ public class LoginPage {
 
     @Step("Открываем страницу входа")
     public LoginPage openLoginPage() {
-        driver.get(BASE_URL + "/login");
+        driver.get(Config.BASE_URL + Config.LOGIN_PATH);
         return this;
     }
 
@@ -43,12 +43,6 @@ public class LoginPage {
     public LoginPage loginButtonClick() {
         actions.click(loginButton);
         return this;
-    }
-
-    @Step("Проверяем, что открылась страница входа")
-    public boolean isLoginPageOpened() {
-        actions.waitForUrlContains("/login");
-        return driver.getCurrentUrl().contains("/login");
     }
 
     @Step("Получаем токен после логина")
