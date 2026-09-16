@@ -1,5 +1,9 @@
 import driver.DriverFactory;
 import helpers.UserAssertions;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.junit4.DisplayName;
 import models.User;
 import org.junit.Before;
 import org.junit.Rule;
@@ -17,6 +21,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.function.Consumer;
 
+@Epic("Stellar Burgers UI")
+@Feature("Вход в аккаунт")
 @RunWith(Parameterized.class)
 public class LoginTest {
 
@@ -69,6 +75,8 @@ public class LoginTest {
         loginPage = new LoginPage(driver);
     }
 
+    @DisplayName("Проверка возможности входа в аккаунт")
+    @Description("Вход в аккаунт возможен из разных мест в приложении - получаем токен пользователя после успешного логина")
     @Test
     public void shouldOpenLoginPage() {
         scenario.accept(this);

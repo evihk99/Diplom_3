@@ -1,4 +1,7 @@
 import driver.DriverFactory;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Before;
 import org.junit.Rule;
@@ -8,6 +11,8 @@ import pages.ConstructorPage;
 
 import static org.junit.Assert.assertTrue;
 
+@Epic("Stellar Burgers UI")
+@Feature("Переход по разделам конструктора")
 public class ConstructorTest {
 
     @Rule
@@ -25,6 +30,7 @@ public class ConstructorTest {
 
     @Test
     @DisplayName("Переход к разделу Булки")
+    @Description("При переходе к разделу он становится активным")
     public void shouldSwitchToBunsTab() {
         constructorPage
                 .clickBunsTab()
@@ -36,6 +42,7 @@ public class ConstructorTest {
 
     @Test
     @DisplayName("Переход к разделу Соусы")
+    @Description("При переходе к разделу он становится активным")
     public void shouldSwitchToSaucesTab() {
         constructorPage.clickSaucesTab();
 
@@ -44,6 +51,7 @@ public class ConstructorTest {
 
     @Test
     @DisplayName("Переход к разделу Начинки")
+    @Description("При переходе к разделу он становится активным")
     public void shouldSwitchToFillingsTab() {
         constructorPage.clickFillingsTab();
 
